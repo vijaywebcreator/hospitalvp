@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vijay Hospital – Advanced Healthcare You Can Trust</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=DM+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+html, body { height: 100%; margin: 0; }
+* { box-sizing: border-box; }
+
+:root {
+  --bg-color: #f0f4f8;
+  --surface-color: #ffffff;
+  --text-color: #1a2332;
+  --primary-color: #0a5eb5;
+  --secondary-color: #38bdf8;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+  overflow-x: hidden;
+}
+
+.font-display { font-family: 'Playfair Display', serif; }
+
+/* Glassmorphism */
+.glass {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.4);
+}
+
+.glass-dark {
+  background: rgba(10,94,181,0.15);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(56,189,248,0.2);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(239,68,68,0.4); }
+  50% { box-shadow: 0 0 40px rgba(239,68,68,0.7); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.anim-fadeInUp { animation: fadeInUp 0.8s ease-out forwards; }
+.anim-fadeIn { animation: fadeIn 1s ease-out forwards; }
+.anim-slideLeft { animation: slideInLeft 0.8s ease-out forwards; }
+.anim-slideRight { animation: slideInRight 0.8s ease-out forwards; }
+.anim-delay-1 { animation-delay: 0.15s; opacity: 0; }
+.anim-delay-2 { animation-delay: 0.3s; opacity: 0; }
+.anim-delay-3 { animation-delay: 0.45s; opacity: 0; }
+.anim-delay-4 { animation-delay: 0.6s; opacity: 0; }
+
+.pulse-emergency { animation: pulse-glow 2s infinite; }
+.float-anim { animation: float 3s ease-in-out infinite; }
+
+/* Hero */
+.hero-section {
+  position: relative;
+  min-height: 600px;
+  overflow: hidden;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(10,94,181,0.85) 0%, rgba(56,189,248,0.6) 50%, rgba(10,94,181,0.75) 100%);
+}
+.hero-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+/* Cards */
+.doctor-card {
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.doctor-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 60px rgba(10,94,181,0.15);
+}
+
+.facility-card {
+  transition: all 0.4s ease;
+  overflow: hidden;
+}
+.facility-card:hover { transform: scale(1.03); }
+.facility-card img { transition: transform 0.6s ease; }
+.facility-card:hover img { transform: scale(1.1); }
+
+/* Buttons */
+.btn-premium {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.btn-premium::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+.btn-premium:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+
+.app-btn {
+  transition: all 0.3s ease;
+  position: relative;
+}
+.app-btn:hover { transform: translateY(-5px) scale(1.05); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f0f4f8; }
+::-webkit-scrollbar-thumb { background: #0a5eb5; border-radius: 3px; }
+
+/* Section reveal */
+.reveal-section { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+.reveal-section.visible { opacity: 1; transform: translateY(0); }
+
+/* Bottom nav */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(10,94,181,0.1);
+  padding: 6px 0 env(safe-area-inset-bottom, 6px);
+}
+
+/* Floating button */
+.floating-emergency {
+  position: fixed;
+  bottom: 90px; right: 20px;
+  z-index: 45;
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(239,68,68,0.4);
+  transition: all 0.3s ease;
+}
+.floating-emergency:hover { transform: scale(1.1); }
+
+/* Form */
+.form-input {
+  background: rgba(255,255,255,0.8);
+  border: 1.5px solid rgba(10,94,181,0.15);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  width: 100%;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text-color);
+}
+.form-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(10,94,181,0.1);
+  background: white;
+}
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Section divider */
+.section-divider {
+  width: 80px; height: 4px;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  border-radius: 2px;
+  margin: 16px auto 0;
+}
+
+@media (max-width: 768px) {
+  .hero-section { min-height: 500px; }
+  .bottom-nav { display: flex; }
+}
+@media (min-width: 769px) {
+  .bottom-nav { display: flex; }
+}
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app-wrapper" class="w-full h-full overflow-auto" style="padding-bottom:80px;"><!-- NAVBAR -->
+   <nav class="fixed top-0 left-0 right-0 z-50 glass" style="border-bottom:1px solid rgba(10,94,181,0.1);">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+     <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,#0a5eb5,#38bdf8);"><span class="text-white text-lg font-bold">V</span>
+      </div>
+      <div>
+       <h1 id="nav-name" class="font-display font-bold text-lg leading-tight" style="color:var(--primary-color);">Vijay Hospital</h1>
+       <p class="text-xs" style="color:var(--secondary-color);">Multi-Speciality Hospital</p>
+      </div>
+     </div>
+     <div class="hidden md:flex items-center gap-6 text-sm font-medium" style="color:var(--text-color);"><a href="#home" class="hover:text-blue-600 transition">Home</a> <a href="#about" class="hover:text-blue-600 transition">About</a> <a href="#doctors" class="hover:text-blue-600 transition">Doctors</a> <a href="#facilities" class="hover:text-blue-600 transition">Facilities</a> <a href="#appointment" class="hover:text-blue-600 transition">Appointment</a>
+     </div><a href="tel:108" class="hidden md:flex items-center gap-2 px-4 py-2 rounded-xl text-white text-sm font-semibold" style="background:linear-gradient(135deg,#ef4444,#dc2626);"> <i data-lucide="phone" style="width:16px;height:16px;"></i> Emergency </a>
+    </div>
+   </nav><!-- HERO SECTION -->
+   <header id="home" class="hero-section" style="margin-top:60px;"><img src="https://i.ibb.co/4GHYsSc/In-Shot-. 9.jpg" alt="Vijay Hospital" class="hero-img" loading="lazy" onerror="console.error('Image failed:',this.src);this.style.background='linear-gradient(135deg,#0a5eb5,#38bdf8)';this.alt='Hospital banner';">
+    <div class="hero-overlay"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 flex flex-col justify-center" style="min-height:540px;">
+     <div class="max-w-2xl">
+      <div class="anim-fadeInUp"><span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider text-white mb-6" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);">🏥 TRUSTED HEALTHCARE SINCE 2005</span>
+      </div>
+      <h2 id="hero-title" class="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight anim-fadeInUp anim-delay-1">Vijay Hospital – Advanced Healthcare You Can Trust</h2>
+      <p id="hero-sub" class="text-lg md:text-xl mt-5 anim-fadeInUp anim-delay-2" style="color:rgba(255,255,255,0.9);">Experienced Doctors • Modern Technology • Compassionate Care</p>
+      <div class="flex flex-wrap gap-3 mt-8 anim-fadeInUp anim-delay-3"><a href="tel:108" class="btn-premium flex items-center gap-2 px-6 py-3.5 rounded-2xl text-white font-semibold text-sm" style="background:linear-gradient(135deg,#ef4444,#dc2626);"> <span class="text-xl">🚑</span> Emergency Call </a> <a href="https://wa.me/919598731595?text=Hello%20Vijay%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="btn-premium flex items-center gap-2 px-6 py-3.5 rounded-2xl text-white font-semibold text-sm" style="background:linear-gradient(135deg,#25d366,#128c7e);"> <span class="text-xl">💬</span> WhatsApp Appointment </a> <a href="https://maps.google.com/?q=Vijay+Hospital" target="_blank" rel="noopener noreferrer" class="btn-premium flex items-center gap-2 px-6 py-3.5 rounded-2xl font-semibold text-sm" style="background:rgba(255,255,255,0.2);color:white;border:1px solid rgba(255,255,255,0.3);"> <span class="text-xl">📍</span> View Location </a>
+      </div>
+      </div><!-- Stats -->
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-10 anim-fadeInUp anim-delay-4">
+      <div class="text-center py-4 px-3 rounded-2xl" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);">
+       <p class="text-2xl md:text-3xl font-bold text-white">15+</p>
+       <p class="text-xs mt-1" style="color:rgba(255,255,255,0.75);">Years Experience</p>
+      </div>
+      <div class="text-center py-4 px-3 rounded-2xl" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);">
+       <p class="text-2xl md:text-3xl font-bold text-white">50+</p>
+       <p class="text-xs mt-1" style="color:rgba(255,255,255,0.75);">Expert Doctors</p>
+      </div>
+      <div class="text-center py-4 px-3 rounded-2xl" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);">
+       <p class="text-2xl md:text-3xl font-bold text-white">10K+</p>
+       <p class="text-xs mt-1" style="color:rgba(255,255,255,0.75);">Happy Patients</p>
+      </div>
+      <div class="text-center py-4 px-3 rounded-2xl" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);">
+       <p class="text-2xl md:text-3xl font-bold text-white">24/7</p>
+       <p class="text-xs mt-1" style="color:rgba(255,255,255,0.75);">Emergency Care</p>
+      </div>
+     </div>
+    </div>
+   </header><!-- ABOUT SECTION -->
+   <section id="about" class="reveal-section max-w-7xl mx-auto px-4 py-20">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+     <div class="relative">
+      <div class="rounded-3xl overflow-hidden shadow-2xl" style="border:3px solid rgba(10,94,181,0.1);"><img src="https://i.ibb.co/zHScF8fY/In-Shot-. 2.jpg" alt="Vijay Hospital Building" class="w-full h-80 md:h-96 object-cover" loading="lazy" onerror="console.error('Image failed:',this.src);this.style.background='linear-gradient(135deg,#e0e7ff,#bfdbfe)';this.alt='Hospital building';">
+      </div>
+      <div class="absolute -bottom-5 -right-5 glass rounded-2xl px-5 py-3 shadow-lg float-anim">
+       <p class="text-2xl font-bold" style="color:var(--primary-color);">15+</p>
+       <p class="text-xs font-medium" style="color:#64748b;">Years of Trust</p>
+      </div>
+     </div>
+     <div><span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider mb-4" style="background:rgba(10,94,181,0.08);color:var(--primary-color);">ABOUT US</span>
+      <h3 class="font-display text-3xl md:text-4xl font-bold mb-2" style="color:var(--text-color);">About <span class="gradient-text" id="about-name">Vijay Hospital</span></h3>
+      <div class="section-divider" style="margin:12px 0 0;"></div>
+      <p id="about-desc" class="mt-6 text-base leading-relaxed" style="color:#475569;">Vijay Hospital is a modern multi-speciality hospital providing advanced medical treatment, experienced doctors, modern medical equipment, and compassionate patient care.</p>
+      <div class="grid grid-cols-2 gap-4 mt-8">
+       <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(10,94,181,0.08);"><i data-lucide="shield-check" style="width:20px;height:20px;color:var(--primary-color);"></i>
+        </div><span class="text-sm font-medium">Certified Hospital</span>
+       </div>
+       <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(10,94,181,0.08);"><i data-lucide="heart-pulse" style="width:20px;height:20px;color:var(--primary-color);"></i>
+        </div><span class="text-sm font-medium">24/7 Emergency</span>
+        </div>
+       <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(10,94,181,0.08);"><i data-lucide="users" style="width:20px;height:20px;color:var(--primary-color);"></i>
+        </div><span class="text-sm font-medium">Expert Team</span>
+       </div>
+       <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(10,94,181,0.08);"><i data-lucide="activity" style="width:20px;height:20px;color:var(--primary-color);"></i>
+        </div><span class="text-sm font-medium">Modern Equipment</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- DOCTORS SECTION -->
+   <section id="doctors" class="reveal-section py-20" style="background:linear-gradient(180deg,rgba(10,94,181,0.03),rgba(56,189,248,0.05));">
+    <div class="max-w-7xl mx-auto px-4">
+     <div class="text-center mb-14"><span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider mb-4" style="background:rgba(10,94,181,0.08);color:var(--primary-color);">OUR SPECIALISTS</span>
+      <h3 class="font-display text-3xl md:text-4xl font-bold" style="color:var(--text-color);">Meet Our <span class="gradient-text">Expert Doctors</span></h3>
+      <div class="section-divider"></div>
+     </div>
+     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"><!-- Doctor 1 -->
+      <div class="doctor-card glass rounded-3xl overflow-hidden">
+       <div class="relative h-64 overflow-hidden"><img src="https://i.ibb.co/wFw2tXrL/In-Shot-. 0.jpg" alt="Dr. Rajesh Kumar" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed:',this.src);this.style.background='linear-gradient(135deg,#dbeafe,#bfdbfe)';this.alt='Doctor photo';">
+        <div class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold text-white" style="background:linear-gradient(135deg,#0a5eb5,#38bdf8);">
+         18+ Yrs
+        </div>
+       </div>
+       <div class="p-5 text-center">
+        <h4 class="font-display font-bold text-lg" style="color:var(--text-color);">Dr. Rajesh Kumar</h4>
+        <p class="text-sm mt-1" style="color:var(--primary-color);font-weight:600;">Cardiologist</p>
+        <p class="text-xs mt-1" style="color:#94a3b8;">18+ Years Experience</p><a href="https://wa.me/919598731595?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20Dr.%20Rajesh%20Kumar%20(Cardiologist)." target="_blank" rel="noopener noreferrer" class="btn-premium inline-flex items-center gap-2 mt-4 px-5 py-2.5 rounded-xl text-white text-sm font-semibold" style="background:linear-gradient(135deg,#0a5eb5,#38bdf8);"> <i data-lucide="calendar" style="width:14px;height:14px;"></i> Book Appointment </a>
+       </div>
+      </div><!-- Doctor 2 -->
+      <div class="doctor-card glass rounded-3xl overflow-hidden">
+       <div class="relative h-64 overflow-hidden"><img src="https://i.ibb.co/VpL0bvNv/In-Shot-. 8.jpg" alt="Dr. Priya Sharma" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed:',this.src);this.style.background='linear-gradient(135deg,#fce7f3,#fbcfe8)';this.alt='Doctor photo';">
+        <div class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold text-white" style="background:linear-gradient(135deg,#0a5eb5,#38bdf8);">
+         15+ Yrs
+        </div>
+       </div>
+       <div class="p-5 text-center">
+        <h4 class="font-display font-bold text-lg" style="color:var(--text-color);">Dr. Priya Sharma</h4>
+        <p class="text-sm mt-1" style="color:var(--primary-color);font-weight:600;">Gynecologist</p>
+        <p class="text-xs mt-1" style="color:#94a3b8;">15+ Years Experience</p><a href="https://wa.me/919598731595?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20Dr.%20Priya%20Sharma%20(Gynecologist)." target="_blank" rel="noopener noreferrer" class="btn-premium inline-flex items-center gap-2 mt-4 px-5 py-2.5 rounded-xl text-white text-sm font-semibold" style="background:linear-gradient(135deg,#0a5eb5,#38bdf8);"> <i data-lucide="calendar" style="width:14px;height:14px;"></i> Book Appointment </a>
+       </div>
+       </div><!-- Doctor 3 -->
+      <div class="doctor-card glass rounded-3xl overflow-hidden">
+       <div class="relative h-64 overflow-hidden"><img src="https://i.ibb.co/hJ71h65K/In-Shot-. 8.jpg" alt="Dr. Amit Verma" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed:',this.src);this.style.background='linear-gradient(135deg,#dbeafe,#bfdbfe)';this.alt='Doctor photo';">
+        <div class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold text-white" style="background:linear-gradient(135deg,#0a5eb5,#38bdf8);">
+         20+ Yrs
+        </div>
+       </div>
+       <div class="p-5 text-center">
+        <h4 class="font-display font-bold text-lg" style="color:var(--text-color);">Dr. Amit Verma</h4>
+        <p class="text-sm mt-1" style="color:var(--primary-color);font-weight:600;">Orthopedic Surgeon</p>
+        <p class="text-xs mt-1" style="color:#94a3b8;">20+ Years Experience</p><a href="https://wa.me/919598731595?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20Dr.%20Amit%20Verma%20(Orthopedic%20Surgeon)." target="_blank" rel="noopener noreferrer" class="btn-premium inline-flex items-center gap-2 mt-4 px-5 py-2.5 rounded-xl text-white text-sm font-semibold" style="background:linear-gradient(135deg,#0a5eb5,#38bdf8);"> <i data-lucide="calendar" style="width:14px;height:14px;"></i> Book Appointment </a>
+       </div>
+      </div><!-- Doctor 4 -->
+      <div class="doctor-card glass rounded-3xl overflow-hidden">
+       <div class="relative h-64 overflow-hidden"><img src="https://i.ibb.co/p6qXxqS5/In-Shot-. 2.jpg" alt="Dr. Sneha Kapoor" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed:',this.src);this.style.background='linear-gradient(135deg,#fce7f3,#fbcfe8)';this.alt='Doctor photo';">
+        <div class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold text-white" style="background:linear-gradient(135deg,#0a5eb5,#38bdf8);">
+         12+ Yrs
+        </div>
+       </div>
+       <div class="p-5 text-center">
+        <h4 class="font-display font-bold text-lg" style="color:var(--text-color);">Dr. Sneha Kapoor</h4>
+        <p class="text-sm mt-1" style="color:var(--primary-color);font-weight:600;">Pediatrician</p>
+        <p class="text-xs mt-1" style="color:#94a3b8;">12+ Years Experience</p><a href="https://wa.me/919598731595?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20Dr.%20Sneha%20Kapoor%20(Pediatrician)." target="_blank" rel="noopener noreferrer" class="btn-premium inline-flex items-center gap-2 mt-4 px-5 py-2.5 rounded-xl text-white text-sm font-semibold" style="background:linear-gradient(135deg,#0a5eb5,#38bdf8);"> <i data-lucide="calendar" style="width:14px;height:14px;"></i> Book Appointment </a>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- FACILITIES SECTION -->
+   <section id="facilities" class="reveal-section max-w-7xl mx-auto px-4 py-20">
+    <div class="text-center mb-14"><span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider mb-4" style="background:rgba(10,94,181,0.08);color:var(--primary-color);">OUR FACILITIES</span>
+     <h3 class="font-display text-3xl md:text-4xl font-bold" style="color:var(--text-color);">World-Class <span class="gradient-text">Medical Facilities</span></h3>
+     <div class="section-divider"></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+     <div class="facility-card glass rounded-3xl overflow-hidden shadow-lg">
+      <div class="h-52 overflow-hidden"><img src="https://i.ibb.co/4RYJXGD2/In-Shot-. 5.jpg" alt="Operation Theatre" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed:',this.src);this.style.background='#dbeafe';this.alt='Operation Theatre';">
+      </div>
+      <div class="p-5 text-center">
+       <h4 class="font-display font-bold text-lg" style="color:var(--text-color);">Operation Theatre</h4>
+       <p class="text-sm mt-1" style="color:#64748b;">State-of-the-art surgical facilities</p>
+      </div>
+     </div>
+     <div class="facility-card glass rounded-3xl overflow-hidden shadow-lg">
+      <div class="h-52 overflow-hidden"><img src="https://i.ibb.co/Q3vxJN5X/In-Shot-. 9.jpg" alt="Emergency Room" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed:',this.src);this.style.background='#dbeafe';this.alt='Emergency Room';">
+      </div>
+      <div class="p-5 text-center">
+       <h4 class="font-display font-bold text-lg" style="color:var(--text-color);">Emergency Room</h4>
+       <p class="text-sm mt-1" style="color:#64748b;">24/7 emergency medical services</p>
+      </div>
+     </div>
+     <div class="facility-card glass rounded-3xl overflow-hidden shadow-lg">
+      <div class="h-52 overflow-hidden"><img src="https://i.ibb.co/W4C0q56B/In-Shot-. 4.jpg" alt="Patient Care" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed:',this.src);this.style.background='#dbeafe';this.alt='Patient Care';">
+      </div>
+      <div class="p-5 text-center">
+       <h4 class="font-display font-bold text-lg" style="color:var(--text-color);">Patient Care</h4>
+       <p class="text-sm mt-1" style="color:#64748b;">Comfortable recovery rooms</p>
+      </div>
+     </div>
+    </div><!-- Facility List -->
+    <div class="glass rounded-3xl p-8">
+     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+      <div class="flex flex-col items-center text-center gap-3 p-4">
+       <div class="w-14 h-14 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,rgba(239,68,68,0.1),rgba(239,68,68,0.05));"><span class="text-2xl">🚑</span>
+       </div>
+       <p class="text-sm font-semibold" style="color:var(--text-color);">Emergency Service</p>
+      </div>
+      <div class="flex flex-col items-center text-center gap-3 p-4">
+       <div class="w-14 h-14 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,rgba(10,94,181,0.1),rgba(10,94,181,0.05));"><span class="text-2xl">🏥</span>
+       </div>
+       <p class="text-sm font-semibold" style="color:var(--text-color);">Operation Theatre</p>
+      </div>
+      <div class="flex flex-col items-center text-center gap-3 p-4">
+       <div class="w-14 h-14 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,rgba(56,189,248,0.1),rgba(56,189,248,0.05));"><span class="text-2xl">🛏️</span>
+       </div>
+       <p class="text-sm font-semibold" style="color:var(--text-color);">Patient Rooms</p>
+      </div>
+      <div class="flex flex-col items-center text-center gap-3 p-4">
+       <div class="w-14 h-14 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,rgba(16,185,129,0.1),rgba(16,185,129,0.05));"><span class="text-2xl">🔬</span>
+       </div>
+       <p class="text-sm font-semibold" style="color:var(--text-color);">Modern Equipment</p>
+      </div>
+      <div class="flex flex-col items-center text-center gap-3 p-4">
+       <div class="w-14 h-14 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,rgba(168,85,247,0.1),rgba(168,85,247,0.05));"><span class="text-2xl">👨‍⚕️</span>
+       </div>
+       <p class="text-sm font-semibold" style="color:var(--text-color);">Expert Doctors</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- REVIEW SECTION -->
+   <section class="reveal-section py-20" style="background:linear-gradient(180deg,rgba(10,94,181,0.03),rgba(56,189,248,0.05));">
+    <div class="max-w-4xl mx-auto px-4">
+     <div class="text-center mb-14"><span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider mb-4" style="background:rgba(10,94,181,0.08);color:var(--primary-color);">TESTIMONIALS</span>
+      <h3 class="font-display text-3xl md:text-4xl font-bold" style="color:var(--text-color);">Patient <span class="gradient-text">Reviews</span></h3>
+      <div class="section-divider"></div>
+     </div>
+     <div class="glass rounded-3xl p-8 md:p-12 relative">
+      <div class="absolute -top-4 left-8 text-6xl" style="color:var(--primary-color);opacity:0.15;">
+       ❝
+      </div>
+      <div class="flex flex-col md:flex-row items-center gap-8">
+       <div class="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden flex-shrink-0 shadow-xl" style="border:3px solid var(--primary-color);"><img src="https://i.ibb.co/Myc9L5MT/In-Shot-. 9.jpg" alt="Patient" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed:',this.src);this.style.background='#dbeafe';this.alt='Patient photo';">
+       </div>
+       <div>
+        <p id="review-quote" class="text-lg md:text-xl italic leading-relaxed" style="color:#334155;">"Very professional doctors and excellent patient care. Vijay Hospital provides trusted and modern healthcare services."</p>
+        <div class="flex items-center gap-1 mt-4"><span style="color:#fbbf24;">★★★★★</span>
+        </div>
+        <p class="mt-2 font-semibold" style="color:var(--text-color);">Satisfied Patient</p>
+        <p class="text-xs" style="color:#94a3b8;">Verified Review</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- APPOINTMENT FORM -->
+   <section id="appointment" class="reveal-section max-w-4xl mx-auto px-4 py-20">
+    <div class="text-center mb-14"><span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider mb-4" style="background:rgba(10,94,181,0.08);color:var(--primary-color);">BOOK NOW</span>
+     <h3 class="font-display text-3xl md:text-4xl font-bold" style="color:var(--text-color);">Schedule Your <span class="gradient-text">Appointment</span></h3>
+     <div class="section-divider"></div>
+    </div>
+    <div class="glass rounded-3xl p-8 md:p-12 shadow-xl">
+     <form id="appointment-form" onsubmit="return false;">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+       <div><label for="patientName" class="block text-sm font-semibold mb-2" style="color:var(--text-color);">Patient Name</label> <input type="text" id="patientName" class="form-input" placeholder="Enter your full name" required>
+       </div>
+       <div><label for="mobileNumber" class="block text-sm font-semibold mb-2" style="color:var(--text-color);">Mobile Number</label> <input type="tel" id="mobileNumber" class="form-input" placeholder="Enter mobile number" required>
+       </div>
+       <div><label for="patientAge" class="block text-sm font-semibold mb-2" style="color:var(--text-color);">Age</label> <input type="number" id="patientAge" class="form-input" placeholder="Enter age" min="0" max="120" required>
+       </div>
+       <div><label for="doctorSelect" class="block text-sm font-semibold mb-2" style="color:var(--text-color);">Select Doctor</label> <select id="doctorSelect" class="form-input" required> <option value="">Choose a doctor</option> <option value="Dr. Rajesh Kumar - Cardiologist">Dr. Rajesh Kumar – Cardiologist</option> <option value="Dr. Priya Sharma - Gynecologist">Dr. Priya Sharma – Gynecologist</option> <option value="Dr. Amit Verma - Orthopedic Surgeon">Dr. Amit Verma – Orthopedic Surgeon</option> <option value="Dr. Sneha Kapoor - Pediatrician">Dr. Sneha Kapoor – Pediatrician</option> </select>
+       </div>
+       <div><label for="appointmentDate" class="block text-sm font-semibold mb-2" style="color:var(--text-color);">Appointment Date</label> <input type="date" id="appointmentDate" class="form-input" required>
+       </div>
+       <div><label for="patientMessage" class="block text-sm font-semibold mb-2" style="color:var(--text-color);">Message</label> <input type="text" id="patientMessage" class="form-input" placeholder="Any additional message">
+       </div>
+      </div>
+      <div id="form-success" class="hidden mt-4 p-4 rounded-2xl text-center text-sm font-semibold" style="background:rgba(16,185,129,0.1);color:#059669;">
+       ✅ Redirecting to WhatsApp...
+      </div><button type="submit" id="submitBtn" class="btn-premium w-full mt-8 py-4 rounded-2xl text-white font-bold text-lg flex items-center justify-center gap-3" style="background:linear-gradient(135deg,#0a5eb5,#38bdf8);"> <i data-lucide="send" style="width:20px;height:20px;"></i> Send Appointment Request via WhatsApp </button>
+     </form>
+    </div>
+    </section><!-- FOOTER -->
+   <footer class="py-12" style="background:linear-gradient(135deg,#0a2540,#0a5eb5);">
+    <div class="max-w-7xl mx-auto px-4">
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+      <div>
+       <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(255,255,255,0.15);"><span class="text-white text-lg font-bold">V</span>
+        </div>
+        <h4 id="footer-name" class="font-display text-xl font-bold text-white">Vijay Hospital</h4>
+       </div>
+       <p class="text-sm" style="color:rgba(255,255,255,0.65);">Advanced multi-speciality healthcare you can trust. Providing quality medical care with compassion.</p>
+      </div>
+      <div>
+       <h5 class="font-semibold text-white mb-4">Quick Links</h5>
+       <div class="flex flex-col gap-2"><a href="#home" class="text-sm hover:text-white transition" style="color:rgba(255,255,255,0.65);">Home</a> <a href="#about" class="text-sm hover:text-white transition" style="color:rgba(255,255,255,0.65);">About Us</a> <a href="#doctors" class="text-sm hover:text-white transition" style="color:rgba(255,255,255,0.65);">Our Doctors</a> <a href="#appointment" class="text-sm hover:text-white transition" style="color:rgba(255,255,255,0.65);">Book Appointment</a>
+       </div>
+      </div>
+      <div>
+       <h5 class="font-semibold text-white mb-4">Contact Us</h5>
+       <div class="flex flex-col gap-3">
+        <div class="flex items-center gap-2"><i data-lucide="phone" style="width:16px;height:16px;color:#38bdf8;"></i> <span class="text-sm" style="color:rgba(255,255,255,0.65);">Emergency: 108</span>
+        </div>
+        <div class="flex items-center gap-2"><i data-lucide="message-circle" style="width:16px;height:16px;color:#25d366;"></i> <span class="text-sm" style="color:rgba(255,255,255,0.65);">WhatsApp: 9598731595</span>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="mt-10 pt-6 text-center text-xs" style="border-top:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.4);">
+      © 2025 Vijay Hospital. All Rights Reserved.
+     </div>
+    </div>
+   </footer><!-- FLOATING EMERGENCY BUTTON --> <a href="tel:108" class="floating-emergency pulse-emergency" aria-label="Emergency Call 108"> <span class="text-2xl">🚑</span> </a> <!-- BOTTOM NAV -->
+   <nav class="bottom-nav" aria-label="Mobile navigation">
+    <div class="w-full max-w-lg mx-auto grid grid-cols-6 gap-1 px-2"><a href="#home" class="app-btn flex flex-col items-center gap-1 py-2 rounded-xl" style="color:var(--primary-color);"> <span class="text-lg">🏠</span> <span class="text-[10px] font-semibold">Home</span> </a> <a href="#doctors" class="app-btn flex flex-col items-center gap-1 py-2 rounded-xl" style="color:var(--text-color);"> <span class="text-lg">👨‍⚕️</span> <span class="text-[10px] font-semibold">Doctors</span> </a> <a href="#appointment" class="app-btn flex flex-col items-center gap-1 py-2 rounded-xl" style="color:var(--text-color);"> <span class="text-lg">📅</span> <span class="text-[10px] font-semibold">Appoint</span> </a> <a href="https://wa.me/919598731595" target="_blank" rel="noopener noreferrer" class="app-btn flex flex-col items-center gap-1 py-2 rounded-xl" style="color:#25d366;"> <span class="text-lg">💬</span> <span class="text-[10px] font-semibold">WhatsApp</span> </a> <a href="tel:108" class="app-btn flex flex-col items-center gap-1 py-2 rounded-xl" style="color:#ef4444;"> <span class="text-lg">🚑</span> <span class="text-[10px] font-semibold">Emergency</span> </a> <a href="tel:9598731595" class="app-btn flex flex-col items-center gap-1 py-2 rounded-xl" style="color:var(--text-color);"> <span class="text-lg">📞</span> <span class="text-[10px] font-semibold">Call</span> </a>
+    </div>
+   </nav>
+  </div>
+  <script>
+// Element SDK
+const defaultConfig = {
+  background_color: '#f0f4f8',
+  surface_color: '#ffffff',
+  text_color: '#1a2332',
+  primary_color: '#0a5eb5',
+  secondary_color: '#38bdf8',
+  font_family: 'Playfair Display',
+  font_size: 16,
+  hospital_name: 'Vijay Hospital',
+  hero_heading: 'Vijay Hospital – Advanced Healthcare You Can Trust',
+  hero_subheading: 'Experienced Doctors • Modern Technology • Compassionate Care',
+  about_text: 'Vijay Hospital is a modern multi-speciality hospital providing advanced medical treatment, experienced doctors, modern medical equipment, and compassionate patient care.',
+  review_text: '"Very professional doctors and excellent patient care. Vijay Hospital provides trusted and modern healthcare services."'
+};
+
+function applyConfig(config) {
+  const c = { ...defaultConfig, ...config };
+
+  // Colors
+  document.documentElement.style.setProperty('--bg-color', c.background_color);
+  document.documentElement.style.setProperty('--surface-color', c.surface_color);
+  document.documentElement.style.setProperty('--text-color', c.text_color);
+  document.documentElement.style.setProperty('--primary-color', c.primary_color);
+  document.documentElement.style.setProperty('--secondary-color', c.secondary_color);
+
+  document.body.style.background = c.background_color;
+  document.body.style.color = c.text_color;
+
+  // Font
+  const fontStack = `${c.font_family}, Georgia, serif`;
+  const bodyStack = `DM Sans, ${c.font_family}, sans-serif`;
+  document.querySelectorAll('.font-display').forEach(el => el.style.fontFamily = fontStack);
+  document.body.style.fontFamily = bodyStack;
+
+  // Font size
+  const bs = c.font_size || 16;
+  document.querySelectorAll('.font-display').forEach(el => {
+    const tagName = el.tagName;
+    if (tagName === 'H2') el.style.fontSize = `${bs * 2.8}px`;
+    else if (tagName === 'H3') el.style.fontSize = `${bs * 2}px`;
+    else if (tagName === 'H4') el.style.fontSize = `${bs * 1.15}px`;
+  });
+
+  // Text content
+  const navName = document.getElementById('nav-name');
+  if (navName) navName.textContent = c.hospital_name;
+  const footerName = document.getElementById('footer-name');
+  if (footerName) footerName.textContent = c.hospital_name;
+  const aboutName = document.getElementById('about-name');
+  if (aboutName) aboutName.textContent = c.hospital_name;
+  const heroTitle = document.getElementById('hero-title');
+  if (heroTitle) heroTitle.textContent = c.hero_heading;
+  const heroSub = document.getElementById('hero-sub');
+  if (heroSub) heroSub.textContent = c.hero_subheading;
+  const aboutDesc = document.getElementById('about-desc');
+  if (aboutDesc) aboutDesc.textContent = c.about_text;
+  const reviewQuote = document.getElementById('review-quote');
+  if (reviewQuote) reviewQuote.textContent = c.review_text;
+}
+if (window.elementSdk) {
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (config) => { applyConfig(config); },
+    mapToCapabilities: (config) => {
+      const c = { ...defaultConfig, ...config };
+      return {
+        recolorables: [
+          { get: () => c.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+          { get: () => c.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+          { get: () => c.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+          { get: () => c.primary_color, set: (v) => { config.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); } },
+          { get: () => c.secondary_color, set: (v) => { config.secondary_color = v; window.elementSdk.setConfig({ secondary_color: v }); } }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => c.font_family,
+          set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+        },
+        fontSizeable: {
+          get: () => c.font_size,
+          set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+        }
+      };
+    },
+    mapToEditPanelValues: (config) => {
+      const c = { ...defaultConfig, ...config };
+      return new Map([
+        ['hospital_name', c.hospital_name],
+        ['hero_heading', c.hero_heading],
+        ['hero_subheading', c.hero_subheading],
+        ['about_text', c.about_text],
+        ['review_text', c.review_text]
+      ]);
+    }
+  });
+}
+
+// Appointment form
+document.getElementById('appointment-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name = document.getElementById('patientName').value.trim();
+  const phone = document.getElementById('mobileNumber').value.trim();
+  const age = document.getElementById('patientAge').value.trim();
+  const doctor = document.getElementById('doctorSelect').value;
+  const date = document.getElementById('appointmentDate').value;
+  const message = document.getElementById('patientMessage').value.trim();
+
+  if (!name || !phone || !doctor || !date) return;
+
+  const msg = `🏥 *Vijay Hospital Appointment Request*%0A%0A👤 *Patient Name:* ${encodeURIComponent(name)}%0A📞 *Mobile Number:* ${encodeURIComponent(phone)}%0A🎂 *Age:* ${encodeURIComponent(age)}%0A👨‍⚕️ *Doctor:* ${encodeURIComponent(doctor)}%0A📅 *Date:* ${encodeURIComponent(date)}%0A📝 *Message:* ${encodeURIComponent(message || 'N/A')}%0A%0AThank you for choosing Vijay Hospital. Our team will contact you soon. 🙏`;
+
+  document.getElementById('form-success').classList.remove('hidden');
+  setTimeout(() => {
+    window.open(`https://wa.me/919598731595?text=${msg}`, '_blank');
+    document.getElementById('form-success').classList.add('hidden');
+  }, 800);
+});
+
+// Set min date for appointment
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('appointmentDate').setAttribute('min', today);
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal-section').forEach(el => observer.observe(el));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// Init Lucide icons
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9dcc52a7b4173fe7',t:'MTc3MzU4NjE0Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
